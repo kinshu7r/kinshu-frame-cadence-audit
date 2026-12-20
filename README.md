@@ -18,3 +18,33 @@ Copy `example.json` and replace its values with your own. The tool prints JSON t
 Provide `fps` as an integer or a rational string such as "30000/1001", `tolerance_ms` and `timestamps_seconds` in presentation order. At least two timestamps are required. The check compares each interval to one expected frame period and labels short, long and non-increasing intervals. Use a source timebase with enough precision. Frame identifiers are zero-based.
 
 Original implementation for Kinshu.ai. Runtime uses the Python standard library. The data and files stay local when the command is run locally.
+
+## Example result
+
+Run `python3 scripts/run.py example.json` from the repository root. The included sample produces this output.
+
+```json
+{
+  "expected_interval_ms": 40.0,
+  "frames": 5,
+  "flags": [
+    {
+      "frame": 2,
+      "interval_ms": 80.0,
+      "kind": "long"
+    },
+    {
+      "frame": 3,
+      "interval_ms": 0.0,
+      "kind": "non-increasing"
+    },
+    {
+      "frame": 4,
+      "interval_ms": 20.0,
+      "kind": "short"
+    }
+  ]
+}
+```
+
+[Report a problem or propose a change](CONTRIBUTING.md)
